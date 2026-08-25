@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>día del peluche 🧸 para Leslie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#150a1c;
+    --purple:#6b2d6f;
+    --purple-deep:#3c1740;
+    --red:#d81159;
+    --pink:#ffb3d1;
+    --cream:#fff3f8;
+    --gold:#e8b86d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Quicksand',sans-serif;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+  body{
+    background:
+      radial-gradient(circle at 15% 10%, rgba(216,17,89,0.25), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(107,45,111,0.35), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(216,17,89,0.15), transparent 50%),
+      var(--ink);
+    min-height:100vh;
+  }
+  h1,h2,h3{font-family:'Baloo 2',cursive;}
+
+  /* floating stars/bows background */
+  .bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .deco-item{position:absolute;opacity:0.35;animation:floaty 8s ease-in-out infinite;}
+  @keyframes floaty{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-25px) rotate(8deg);}
+  }
+
+  section{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+    text-align:center;
+  }
+
+  /* ---------- INTRO ---------- */
+  .eyebrow{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:0.75rem;
+    color:var(--pink);
+    margin-bottom:14px;
+  }
+  #intro h1{
+    font-size:clamp(2.2rem,7vw,4rem);
+    color:var(--cream);
+    text-shadow:0 0 30px rgba(216,17,89,0.5);
+    line-height:1.1;
+    margin-bottom:10px;
+  }
+  #intro h1 span{color:var(--red);}
+  #intro p.sub{
+    font-size:1.05rem;
+    color:var(--pink);
+    max-width:420px;
+    margin-bottom:50px;
+  }
+
+  .music-toggle{
+    position:fixed;
+    top:18px;
+    right:18px;
+    z-index:50;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.25);
+    color:var(--cream);
+    border-radius:999px;
+    padding:9px 16px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:0.8rem;
+    cursor:pointer;
+    backdrop-filter:blur(6px);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .music-toggle:hover{transform:scale(1.05);background:rgba(255,255,255,0.16);}
+
+  /* gift box */
+  .box-wrap{
+    cursor:pointer;
+    position:relative;
+    width:220px;
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .box-wrap svg{width:100%;height:100%;overflow:visible;}
+  .box-hint{
+    margin-top:26px;
+    font-size:0.85rem;
+    color:rgba(255,243,248,0.6);
+    animation:pulse 2s ease-in-out infinite;
+    font-weight:600;
+    letter-spacing:0.5px;
+  }
+  @keyframes pulse{0%,100%{opacity:0.5;}50%{opacity:1;}}
+
+  .lid{transform-origin:60px 78px;transition:transform 0.7s cubic-bezier(.34,1.56,.64,1);}
+  .box-wrap.opened .lid{transform:translate(-14px,-70px) rotate(-35deg);}
+  .box-wrap.opened .bear-peek{opacity:1;transform:translateY(-14px);}
+  .bear-peek{opacity:0;transform:translateY(10px);transition:all 0.6s ease 0.35s;}
+  .box-wrap:not(.opened):hover .lid{transform:translateY(-6px) rotate(-4deg);}
+
+  /* ---------- REVEAL ---------- */
+  #reveal{display:none;}
+  #reveal.show{display:flex;animation:fadein 1s ease;}
+  @keyframes fadein{from{opacity:0;}to{opacity:1;}}
+
+  .bear-stage{position:relative;width:min(320px,70vw);margin-bottom:20px;}
+  .bear-stage svg{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(216,17,89,0.35));}
+
+  #reveal h2{
+    font-size:clamp(1.6rem,5vw,2.4rem);
+    color:var(--cream);
+    margin-bottom:8px;
+  }
+  #reveal p.caption{
+    color:var(--pink);
+    font-size:1rem;
+    max-width:380px;
+    margin-bottom:34px;
+  }
+  .scroll-arrow{
+    width:34px;height:34px;
+    border-bottom:3px solid var(--gold);
+    border-right:3px solid var(--gold);
+    transform:rotate(45deg);
+    animation:bounce 1.6s ease-in-out infinite;
+    cursor:pointer;
+  }
+  @keyframes bounce{0%,100%{transform:rotate(45deg) translate(0,0);}50%{transform:rotate(45deg) translate(6px,6px);}}
+
+  /* ---------- LETTER ---------- */
+  #letter{background:linear-gradient(180deg, transparent, rgba(60,23,64,0.4) 15%, rgba(60,23,64,0.4) 85%, transparent);}
+  .letter-card{
+    background:linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:22px;
+    padding:44px 34px;
+    max-width:520px;
+    width:100%;
+    text-align:left;
+    backdrop-filter:blur(8px);
+    position:relative;
+  }
+  .letter-card::before{
+    content:'';
+    position:absolute;
+    top:-16px;left:34px;
+    width:52px;height:52px;
+    background:var(--red);
+    clip-path:polygon(50% 0%, 100% 38%, 82% 100%, 50% 78%, 18% 100%, 0% 38%);
+  }
+  .letter-eyebrow{
+    font-family:'Baloo 2',cursive;
+    color:var(--gold);
+    font-size:0.95rem;
+    margin-bottom:16px;
+    display:block;
+  }
+  .letter-card p{
+    font-size:1.05rem;
+    line-height:1.75;
+    color:var(--cream);
+    margin-bottom:16px;
+  }
+  .letter-card .signoff{
+    margin-top:22px;
+    font-family:'Baloo 2',cursive;
+    color:var(--pink);
+    font-size:1.1rem;
+  }
+  .distance-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:36px 0 8px;
+    flex-wrap:wrap;
+  }
+  .city-chip{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:14px;
+    padding:10px 18px;
+    font-weight:700;
+    font-family:'Baloo 2',cursive;
+    color:var(--cream);
+    font-size:0.95rem;
+  }
+  .distance-line{
+    flex:1;
+    min-width:60px;
+    height:2px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 6px, transparent 6px 12px);
+    position:relative;
+  }
+  .distance-line::after{
+    content:'🧸';
+    position:absolute;
+    top:-11px; left:50%;
+    transform:translateX(-50%);
+    font-size:1.1rem;
+    animation:drift 3s ease-in-out infinite;
+  }
+  @keyframes drift{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-6px);}}
+
+  /* ---------- CLOSING ---------- */
+  #closing h2{font-size:clamp(1.7rem,5vw,2.6rem);margin-bottom:14px;}
+  #closing p{color:var(--pink);max-width:420px;margin-bottom:30px;}
+  .heart-btn{
+    background:var(--red);
+    color:var(--cream);
+    border:none;
+    padding:16px 34px;
+    border-radius:999px;
+    font-family:'Baloo 2',cursive;
+    font-size:1.05rem;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(216,17,89,0.4);
+    transition:transform .2s ease;
+  }
+  .heart-btn:hover{transform:scale(1.06);}
+  .footer-note{margin-top:60px;font-size:0.8rem;color:rgba(255,243,248,0.4);}
+
+  /* floating hearts spawned on click */
+  .floating-heart{
+    position:fixed;
+    font-size:1.4rem;
+    pointer-events:none;
+    z-index:100;
+    animation:heart-rise 1.6s ease-out forwards;
+  }
+  @keyframes heart-rise{
+    0%{opacity:1;transform:translateY(0) scale(0.7);}
+    100%{opacity:0;transform:translateY(-140px) scale(1.3);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-deco" id="bgDeco"></div>
+
+<button class="music-toggle" id="musicBtn">🎵 activar música</button>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="eyebrow">24 de agosto · día del peluche</div>
+  <h1>para ti, <span>Leslie</span> 🧸</h1>
+  <p class="sub">vi que hoy en tik tok es el día de regalar peluches... y aunque no puedo cruzar el océano con uno de verdad, sí puedo mandarte este.</p>
+  <div class="box-wrap" id="giftBox">
+    <svg viewBox="0 0 140 140">
+      <ellipse cx="70" cy="128" rx="46" ry="6" fill="#000" opacity="0.35"/>
+      <rect x="24" y="70" width="92" height="55" rx="6" fill="#8e3fa3"/>
+      <rect x="24" y="70" width="92" height="55" rx="6" fill="url(#boxGrad)"/>
+      <rect x="60" y="70" width="20" height="55" fill="#d81159"/>
+      <g class="bear-peek">
+        <circle cx="70" cy="60" r="20" fill="#f7cfa1"/>
+        <circle cx="55" cy="44" r="9" fill="#f7cfa1"/>
+        <circle cx="85" cy="44" r="9" fill="#f7cfa1"/>
+        <circle cx="55" cy="44" r="4.5" fill="#e0a06c"/>
+        <circle cx="85" cy="44" r="4.5" fill="#e0a06c"/>
+        <circle cx="63" cy="58" r="2.2" fill="#3c1740"/>
+        <circle cx="77" cy="58" r="2.2" fill="#3c1740"/>
+        <ellipse cx="70" cy="65" rx="4" ry="3" fill="#3c1740"/>
+        <path d="M62 71 Q70 76 78 71" stroke="#3c1740" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M56 33 L64 40 M84 33 L76 40" stroke="#d81159" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="lid">
+        <rect x="18" y="55" width="104" height="22" rx="6" fill="#a84fae"/>
+        <rect x="58" y="55" width="24" height="22" fill="#d81159"/>
+        <path d="M70 55 C58 40 46 46 52 58 C56 52 64 52 70 55 Z" fill="#d81159"/>
+        <path d="M70 55 C82 40 94 46 88 58 C84 52 76 52 70 55 Z" fill="#d81159"/>
+        <circle cx="70" cy="55" r="6" fill="#e8b86d"/>
+      </g>
+      <defs>
+        <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a84fae"/>
+          <stop offset="1" stop-color="#6b2d6f"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="box-hint">toca la caja para abrirla</div>
+</section>
+
+<!-- REVEAL -->
+<section id="reveal">
+  <div class="bear-stage">
+    <svg viewBox="0 0 300 320">
+      <ellipse cx="150" cy="305" rx="90" ry="10" fill="#000" opacity="0.3"/>
+      <ellipse cx="150" cy="210" rx="70" ry="80" fill="#f7cfa1"/>
+      <circle cx="95" cy="150" r="26" fill="#f7cfa1"/>
+      <circle cx="205" cy="150" r="26" fill="#f7cfa1"/>
+      <circle cx="150" cy="120" r="62" fill="#f7cfa1"/>
+      <circle cx="105" cy="82" r="24" fill="#f7cfa1"/>
+      <circle cx="195" cy="82" r="24" fill="#f7cfa1"/>
+      <circle cx="105" cy="82" r="12" fill="#e0a06c"/>
+      <circle cx="195" cy="82" r="12" fill="#e0a06c"/>
+      <circle cx="128" cy="118" r="5.5" fill="#3c1740"/>
+      <circle cx="172" cy="118" r="5.5" fill="#3c1740"/>
+      <circle cx="126" cy="112" r="1.6" fill="#fff"/>
+      <circle cx="170" cy="112" r="1.6" fill="#fff"/>
+      <ellipse cx="150" cy="132" rx="9" ry="7" fill="#3c1740"/>
+      <path d="M135 142 Q150 152 165 142" stroke="#3c1740" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="150" cy="205" rx="30" ry="35" fill="#fff3f8"/>
+      <circle cx="60" cy="190" r="20" fill="#f7cfa1"/>
+      <circle cx="240" cy="190" r="20" fill="#f7cfa1"/>
+      <circle cx="95" cy="270" r="24" fill="#f7cfa1"/>
+      <circle cx="205" cy="270" r="24" fill="#f7cfa1"/>
+      <path d="M100 72 L118 88 M200 72 L182 88" stroke="#d81159" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="100" cy="72" r="5" fill="#e8b86d"/>
+      <circle cx="200" cy="72" r="5" fill="#e8b86d"/>
+      <path d="M150 200 C130 180 100 190 105 215 C108 232 130 246 150 260 C170 246 192 232 195 215 C200 190 170 180 150 200 Z" fill="#d81159"/>
+    </svg>
+  </div>
+  <h2>un peluche virtual, mientras llega el de verdad 🎀</h2>
+  <p class="caption">no es lo mismo que abrazarlo... pero por ahora, este cruza la pantalla hasta ti.</p>
+  <div class="scroll-arrow" id="toLetter"></div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="letter-card">
+    <span class="letter-eyebrow">para Leslie, hoy día del peluche</span>
+    <p>Holii, vi que hoy tik tok dice que es el día de regalar peluches, y lo primero que pensé fue en ti. me hubiera encantado poder comprarte uno de verdad, envolverlo bonito y dártelo en persona, ver tu cara cuando lo abres.</p>
+    <p>pero como todavía nos separa la distancia, te mando este: uno que no se ensucia, no se pierde, y que carga todo lo que siento por ti aunque sea de mentira.</p>
+    <p>ojalá pronto sea de los que sí se abrazan. mientras tanto, imagina que cada vez que lo miras, es un abrazo mío llegando hasta méxico.</p>
+    <div class="distance-row">
+      <span class="city-chip">perú 🇵🇪</span>
+      <span class="distance-line"></span>
+      <span class="city-chip">méxico 🇲🇽</span>
+    </div>
+    <p class="signoff">te quiere, una persona 💜</p>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <h2>feliz día del peluche, Leslie 🧸💕</h2>
+  <p>toca el corazón todas las veces que quieras. cada uno es un pensamiento tuyo.</p>
+  <button class="heart-btn" id="heartBtn">mandar un abrazo 🤍</button>
+  <div class="footer-note">hecho con cariño, cruzando el océano hasta ti</div>
+</section>
+
+<script>
+  // decorative floating bg icons
+  const decoIcons = ['🎀','💜','✨','🧸','💗'];
+  const bgDeco = document.getElementById('bgDeco');
+  for(let i=0;i<14;i++){
+    const el = document.createElement('div');
+    el.className='deco-item';
+    el.textContent = decoIcons[Math.floor(Math.random()*decoIcons.length)];
+    el.style.left = Math.random()*100+'%';
+    el.style.top = Math.random()*100+'%';
+    el.style.fontSize = (14+Math.random()*20)+'px';
+    el.style.animationDelay = (Math.random()*6)+'s';
+    el.style.animationDuration = (6+Math.random()*6)+'s';
+    bgDeco.appendChild(el);
+  }
+
+  // gift box open
+  const box = document.getElementById('giftBox');
+  const revealSection = document.getElementById('reveal');
+  box.addEventListener('click', () => {
+    if(box.classList.contains('opened')) return;
+    box.classList.add('opened');
+    spawnHeartsAt(box);
+    startMusic();
+    setTimeout(()=>{
+      revealSection.classList.add('show');
+      revealSection.scrollIntoView({behavior:'smooth'});
+    }, 700);
+  });
+
+  document.getElementById('toLetter').addEventListener('click', ()=>{
+    document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+  });
+
+  // heart click on closing button
+  const heartBtn = document.getElementById('heartBtn');
+  heartBtn.addEventListener('click', (e)=> spawnHeartsAt(heartBtn, 6));
+
+  // click anywhere on reveal/closing spawns a small heart
+  document.body.addEventListener('click', (e)=>{
+    if(e.target === box || box.contains(e.target)) return;
+    if(e.target === heartBtn) return;
+    if(Math.random() < 0.9){
+      spawnHeart(e.clientX, e.clientY);
+    }
+  });
+
+  function spawnHeartsAt(el, count=8){
+    const rect = el.getBoundingClientRect();
+    for(let i=0;i<count;i++){
+      setTimeout(()=>{
+        spawnHeart(rect.left+rect.width/2+(Math.random()*60-30), rect.top+rect.height/2);
+      }, i*80);
+    }
+  }
+  function spawnHeart(x,y){
+    const h = document.createElement('div');
+    h.className='floating-heart';
+    h.textContent = ['💜','💗','✨','🧸'][Math.floor(Math.random()*4)];
+    h.style.left = x+'px';
+    h.style.top = y+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 1700);
+  }
+
+  // simple generated melody via WebAudio (no external files needed)
+  let audioCtx;
+  let musicOn = false;
+  let musicTimer;
+  const musicBtn = document.getElementById('musicBtn');
+  const melody = [523.25,587.33,659.25,587.33,523.25,659.25,783.99,659.25,587.33,523.25];
+  function playNote(freq, time, dur){
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(0.06, time+0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, time+dur);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(time);
+    osc.stop(time+dur);
+  }
+  function scheduleLoop(){
+    const now = audioCtx.currentTime;
+    melody.forEach((freq,i)=> playNote(freq, now+i*0.42, 0.4));
+    musicTimer = setTimeout(scheduleLoop, melody.length*420);
+  }
+  function startMusic(){
+    if(musicOn) return;
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    audioCtx.resume();
+    scheduleLoop();
+    musicBtn.textContent='🎵 pausar música';
+    musicOn = true;
+  }
+  function stopMusic(){
+    clearTimeout(musicTimer);
+    musicBtn.textContent='🎵 activar música';
+    musicOn = false;
+  }
+  musicBtn.addEventListener('click', ()=>{
+    if(!musicOn){
+      startMusic();
+    } else {
+      stopMusic();
+    }
+  });
+</script>
+
+</body>
+</html>
